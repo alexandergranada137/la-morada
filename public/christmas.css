@@ -132,3 +132,6 @@ body.holiday-season .phone-explorer-heading :is(h1,p){color:#392348!important}
 body.holiday-season .view-switch button[aria-pressed=true]{background:var(--christmas-gold)!important;color:#35123f!important;border-color:#98651b!important}
 body.holiday-season .legal-footer-links{background:#fffaf2!important;border-color:#c7a86b!important}
 body.holiday-season .legal-footer-links a{color:#54266c!important}
+
+body.holiday-season .scene-toolbar .view-switch :is(#perspective,#topView){background:#fffaf1!important;color:#54266c!important;border:1px solid #a77a29!important}
+body.holiday-season .scene-toolbar .view-switch :is(#perspective,#topView)[aria-pressed=true]{background:var(--christmas-gold)!important;background-color:#ebc96f!important;color:#35123f!important}
