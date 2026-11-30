@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as THREE from '../public/vendor/three/three.module.js';
+import {createChristmasPlan} from '../public/christmas-plan3d.js';
+const park=JSON.parse(fs.readFileSync('public/cad-landscape.json')).parks[0].points;
+const lots=JSON.parse(fs.readFileSync('public/lots.json'));
+const scene=new THREE.Scene(),decor=createChristmasPlan(scene,{terrain:null,park,lots:Array.isArray(lots)?lots:lots.lots,mobile:true});
+assert(decor);assert(new THREE.Box3().setFromObject(decor.tree).getSize(new THREE.Vector3()).y>70);
+assert.equal(decor.root.getObjectByName('christmas-visible-snowfall').geometry.attributes.position.count,720);
+const snow=decor.root.getObjectByName('christmas-visible-snowfall');
+assert(decor.tick(.05));const time=snow.material.uniforms.elapsed.value;
+decor.setPaused(true);assert.equal(decor.tick(.05),false);assert.equal(snow.material.uniforms.elapsed.value,time);
+decor.setPaused(false);assert.equal(decor.tick(.05,true),false);
+assert([...snow.geometry.attributes.position.array].every(Number.isFinite));
+decor.dispose();assert.equal(scene.children.length,0);
+console.log('PASS: large 3D tree, bounded mobile snowfall, finite placement, pause/reduced motion and cleanup.');

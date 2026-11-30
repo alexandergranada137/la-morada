@@ -135,3 +135,21 @@ body.holiday-season .legal-footer-links a{color:#54266c!important}
 
 body.holiday-season .scene-toolbar .view-switch :is(#perspective,#topView){background:#fffaf1!important;color:#54266c!important;border:1px solid #a77a29!important}
 body.holiday-season .scene-toolbar .view-switch :is(#perspective,#topView)[aria-pressed=true]{background:var(--christmas-gold)!important;background-color:#ebc96f!important;color:#35123f!important}
+
+/* Lot sheets and installment estimates retain contrast on small screens. */
+body.holiday-season #lotInfo .lot-price,body.holiday-season #phoneLot #lotInfo .lot-price,body.holiday-season .phone-lot-summary [data-phone-price]{color:#70229a!important;font-weight:750}
+body.holiday-season #phoneLot #lotInfo :is(h2,p,.lot-facts,.price-list-label,.price-final-label,.lot-original-price){color:#392348!important}
+body.holiday-season #phoneLot #lotInfo a.primary{color:#fffaf2!important}
+body.holiday-season.quote-page #simulatorCard .sim-stat.highlight{background:#54206c!important;color:#fffaf2!important;border:1px solid #70229a!important}
+body.holiday-season.quote-page #simulatorCard .sim-stat.highlight :is(small,strong,span){color:#fffaf2!important;opacity:1!important}
+body.holiday-season.quote-page #simulatorCard .sim-stat.highlight strong{color:#ffe5a2!important;font-size:clamp(24px,6.8vw,32px)!important;line-height:1.25;overflow-wrap:anywhere}
+body.holiday-season.quote-page #simulatorCard .sim-stat:not(.highlight) :is(small,strong,span){color:#392348!important;opacity:1!important}
+body.holiday-season.quote-page #simulatorCard .sim-footnote{color:#655471!important;font-size:13px;line-height:1.6}
+body.holiday-season.quote-page #simulatorCard .pill-btn{font-size:13px!important;min-height:44px;color:#54266c!important;background:#f0e6f7!important}
+body.holiday-season.quote-page #simulatorCard .pill-btn:is(.active,[aria-pressed=true]){background:#74239a!important;color:#fffaf2!important}
+@media(max-width:760px){body.holiday-season.quote-page #simulatorCard .sim-results{gap:14px}body.holiday-season.quote-page #simulatorCard .sim-stat{padding:16px!important}body.holiday-season.quote-page #simulatorCard .sim-row{flex-wrap:wrap;gap:10px}body.holiday-season.quote-page #simulatorCard .pill-group{flex-wrap:wrap;gap:8px}body.holiday-season.quote-page #simulatorCard .sim-stat :is(small,span){font-size:13px!important;line-height:1.5}body.holiday-season #phoneLot #lotInfo .lot-price{font-size:clamp(26px,8vw,34px)!important;overflow-wrap:anywhere}body.holiday-season #phoneLot #lotInfo :is(p,.lot-facts){font-size:14px!important;line-height:1.6}}
+
+body.holiday-season .scene-panel .scene-options .scene-actions{background:#fffaf1!important;border:1px solid #a77a29!important}
+body.holiday-season .scene-panel .scene-options .scene-actions button{background:#fffaf1!important;color:#54266c!important}
+body.holiday-season .scene-panel .scene-options .scene-actions button[aria-pressed=true]{background:#74239a!important;color:#fffaf2!important}
+body.holiday-season .scene-panel .scene-options .scene-actions button:hover{background:#eadbf0!important;color:#54266c!important}
