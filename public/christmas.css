@@ -1,0 +1,99 @@
+/* Christmas in bone white, vivid purple and gold. */
+body.holiday-season{--holiday-night:#fbf7ee;--holiday-inset:#fffdf8;--holiday-panel:#fffcf7;--holiday-control:#f0e6f7;--holiday-control-hover:#e7d5f2;--holiday-divider:#ddcda8;--holiday-field-border:#9e82ac;--holiday-muted:#655471;--holiday-white:#392348;--holiday-lilac:#956518;--brand-gradient:linear-gradient(110deg,#8422bc,#631390);background:#fbf7ee;color:#392348}
+body.holiday-season .site-header{background:#fffaf1f7;border-color:#e1c78e}
+body.holiday-season .site-header nav a[aria-current]{color:#7320a4}
+body.holiday-season .site-header nav a[aria-current]:after{background:#be8b2c}
+body.holiday-season .holiday-banner{min-height:48px;background:#7921ad;color:#f5e5bd;border-color:#b982c8;font-size:13px;letter-spacing:0;text-transform:none}
+.holiday-banner a{color:#fff2d6!important;text-decoration-color:#caa266!important}
+body.holiday-season.home-page .holiday-banner{display:flex}
+body.holiday-season.home-page .hero{isolation:isolate;min-height:680px;padding-top:64px;padding-bottom:125px}
+body.holiday-season.home-page .hero:before{background:linear-gradient(90deg,#fffaf2f5 0%,#fff7e4dc 48%,#f6e7cd25 85%)}
+body.holiday-season.home-page .hero-copy{position:relative;z-index:3;width:min(660px,70%)}
+body.holiday-season.home-page .hero h1{margin:0 0 22px;letter-spacing:0}
+body.holiday-season.home-page .holiday-hero-label{display:block;font:600 13px/1.4 'Nunito Morada','Segoe UI',sans-serif;letter-spacing:.08em;color:#906111!important;margin-bottom:24px;text-transform:none}
+body.holiday-season.home-page .hero .holiday-headline{display:block;font:400 clamp(44px,5.8vw,84px)/1.04 Georgia,'Times New Roman',serif!important;letter-spacing:-.045em!important;text-transform:none!important;color:#70229a!important;text-shadow:none!important;max-width:16ch}
+body.holiday-season.home-page .hero .holiday-headline br{display:block}
+body.holiday-season.home-page .hero .holiday-hero-subtitle{display:block;margin-top:24px;font:500 16px/1.5 'Nunito Morada','Segoe UI',sans-serif!important;letter-spacing:0;color:#574263!important}
+.christmas-invitation{font-size:15px;line-height:1.6;color:#674e71;margin:0 0 24px;max-width:40ch}
+body.holiday-season :is(.site-header .nav-cta,.button.home-primary,.phone-home-primary,.primary,.phone-selected){background:#8422bc!important;color:#fff9ed!important;border-color:#a054c5!important;box-shadow:none!important}
+body.holiday-season :is(.site-header .nav-cta,.button.home-primary,.phone-home-primary,.primary):hover{background:#6a159c!important}
+body.holiday-season .hero-buying{border-color:#bcaa7d66}
+body.holiday-season :is(.hero-buying strong,.lot-price,.phone-lot-summary strong){color:#7320a5!important}
+body.holiday-season .mobile-dock{background:#fffaf2fa!important;border-color:#d2b779!important}
+body.holiday-season .mobile-dock a[aria-current]{background:#f0dff7!important;color:#7620a4!important}
+body.holiday-season .mobile-dock a[aria-current]:before{background:#bc861f!important}
+body.holiday-season :is(.phone-lot-summary,.phone-explorer,.phone-sheet,.explorer-panel){background:#fffaf0!important}
+body.holiday-season :is(.phone-search,.phone-sheet .primary){background:#8422bc!important}
+body.holiday-season .site-footer{background:#f1e7f5!important;border-color:#d9c19a!important}
+.christmas-art{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:inherit}
+.christmas-sprig{position:absolute;top:0;right:-5px;width:clamp(250px,34vw,440px);height:auto;opacity:.96}
+.christmas-light{position:absolute;width:5px;height:5px;border-radius:50%;background:#b97d12;box-shadow:0 0 10px 2px #e9b23c66;animation:christmas-glow 5s ease-in-out infinite;animation-delay:var(--light-delay,0s)}
+.christmas-light:nth-of-type(3n){width:3px;height:3px}
+@keyframes christmas-glow{0%,100%{opacity:.25;transform:translateY(0) scale(.8)}50%{opacity:.95;transform:translateY(-7px) scale(1.2)}}
+.christmas-effect-toggle{position:relative;z-index:4;display:inline-flex;align-items:center;min-height:44px;margin:14px 0 0;padding:8px 0;border:0;background:none;color:#745219;font:500 12px/1.5 'Nunito Morada','Segoe UI',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.christmas-effect-toggle:focus-visible{outline:3px solid #e8c88a;outline-offset:4px}
+.christmas-motion-paused .christmas-light{animation-play-state:paused}
+.christmas-motion-paused .christmas-light{opacity:.45}
+@media(min-width:761px){body.holiday-season.home-page .hero .terrain-preview{z-index:4}.holiday-season .hero-actions{margin-top:22px}}
+@media(max-width:760px){
+ body.holiday-season.phone-experience.home-page .phone-home-intro{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(160deg,#fcf6e9,#fff9f1 70%);padding-bottom:22px}
+ body.holiday-season.phone-experience.home-page .phone-home-intro>figure{margin:0;position:relative;height:auto;aspect-ratio:16/10;overflow:hidden}
+ body.holiday-season.phone-experience.home-page .phone-home-intro>figure img{width:100%;height:100%;object-fit:cover}
+ body.holiday-season.phone-experience.home-page .phone-home-copy{position:relative;z-index:3;padding:26px 22px 0}
+ .christmas-eyebrow{font-size:12px!important;font-weight:700;letter-spacing:.06em;color:#8c5e14!important;margin:0 0 16px!important}
+ body.holiday-season.phone-experience.home-page .phone-home-copy .phone-holiday-title{font:400 clamp(38px,11vw,56px)/1.04 Georgia,'Times New Roman',serif!important;letter-spacing:-.045em!important;text-transform:none;color:#70229a!important;text-wrap:initial;margin:0 0 20px!important}
+ body.holiday-season.phone-experience.home-page .phone-home-copy .phone-holiday-title br{display:block}
+ body.holiday-season.phone-experience.home-page .phone-home-copy .phone-holiday-subtitle{font-size:14px!important;font-weight:500!important;line-height:1.5;color:#5c4268!important;margin:0 0 14px!important}
+ .christmas-phone-invitation{font-size:14px!important;line-height:1.6!important;color:#6d5578!important;margin:0 0 24px!important;max-width:30ch}
+ .phone-home-intro .christmas-sprig{width:230px;top:0;right:-10px}
+ .phone-home-intro .christmas-light{width:4px;height:4px}
+ body.holiday-season .phone-home-visit{color:#6f2a91}
+ body.holiday-season .holiday-banner{gap:8px;flex-wrap:wrap;padding:9px 16px;font-size:12px;min-height:44px}
+ .holiday-banner a{min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){.christmas-light{animation:none;opacity:.45}.christmas-effect-toggle{display:none}}
+
+/* Complete the light surfaces, including controls inherited from the 3D and quote layouts. */
+body.holiday-season{color-scheme:light;--ink:#392348;--muted:#655471;--paper:#fbf7ee;--line:#ddcda8;--purple:#8422bc;--brand:#8422bc;--deep:#54206c;--home-ink:#392348;--home-muted:#655471;--home-surface:#fbf7ee}
+body.holiday-season .brand-official img{background:none!important;border-radius:0!important;padding:0!important;mix-blend-mode:multiply}
+body.holiday-season :is(.section-kicker,.ui-kicker,.text-link,.home-reading summary,.section-heading>p,.gallery-type,.fine,.reference-link,.home-community-entries>a span){color:#725181!important}
+body.holiday-season :is(.home-community-entries>a,.gallery-panel figure,.amenity-card,.home-lot-finder,.model-details,.phone-lot-summary,.map-consent){background:#fffaf2!important;color:#392348!important;border-color:#d9c69f!important}
+body.holiday-season :is(.home-community-entries h3,.section-heading h2,.project-details-copy h2,.project-faq h3,.project-faq summary,.project-facts dd,.project-infrastructure h3,.amenity-card strong){color:#552070!important}
+body.holiday-season :is(.home-community-entries p,.project-details-copy>p,.project-faq p,.project-infrastructure p,.project-facts dt,.phone-lot-hint,.phone-lot-hint span){color:#665071!important}
+body.holiday-season :is(.form-card,.quote-card,.quote-context-note,.quote-state,.visit-card,.contact-panel,.contact-location,.contact-bottom,.community-empty,.legal-page,.site-video,.plan-reference,.lot-card,.explorer-panel,.phone-sheet){background:#fffcf7!important;color:#392348!important;border-color:#d5be92!important}
+body.holiday-season :is(.form-card,.legal-page,.visit-card,.contact-panel,.contact-bottom,.site-video,.plan-reference,.lot-card,.model-details) :is(h1,h2,h3,h4,p,strong,small,label,summary,dt,dd,span,figcaption){color:#392348!important}
+body.holiday-season :is(input,select,textarea){background:#fffefb!important;color:#392348!important;border-color:#a98ab5!important}
+body.holiday-season :is(.secondary,.quiet-button,.pill-btn,.scene-options,.view-switch,.scene-toolbar,.zoom-controls,.scene-footer,.legend){background:#fffaf1!important;color:#54266c!important;border-color:#c7a86c!important}
+body.holiday-season :is(.phone-sheet,.phone-lot-summary,.scene-toolbar,.zoom-controls,.scene-footer,.legend) :is(p,span,small,label,button,a){color:#54266c!important}
+body.holiday-season :is(.primary,.phone-selected,.phone-search,.phone-home-primary){background:#8422bc!important;color:#fffaf2!important}
+body.holiday-season .site-footer :is(p,small,a,.quick-tour-replay){color:#54296b!important}
+body.holiday-season .developer-credit img{filter:brightness(0);opacity:.7}
+body.holiday-season .phone-home-intro>figure:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -36px 28px -28px #fff9f1}
+body.holiday-season .catalog-index th a{color:#7d239f!important}
+body.holiday-season.home-page .gallery-tabs button{color:#674972!important}
+body.holiday-season.home-page .gallery-tabs button[aria-selected=true]{color:#8128aa!important;border-bottom-color:#bd8b25!important}
+body.holiday-season .simulator-card,body.holiday-season .coupon-highlight{background:#f3e6fa!important;border-color:#b58bc9!important}
+body.holiday-season .simulator-card :is(p,strong,small,span,h3,label){color:#54266c!important}
+body.holiday-season .phone-home-intro{border-bottom:1px solid #d3b36f}
+body.holiday-season .holiday-banner{font-weight:700;background:#7c24a8;color:#fff7e9}
+body.holiday-season .holiday-banner:before{content:'✦';font-size:24px;color:#f4d492}
+body.holiday-season .hero-buying li{background:#fffaf0bd!important;border-color:#bca170!important}
+body.holiday-season .hero-buying :is(span,strong){color:#5d287c!important}
+body.holiday-season .hero-actions .hero-visit{color:#622a7c!important}
+body.holiday-season .holiday-headline{font-weight:500!important}
+@media(max-width:760px){body.holiday-season .holiday-banner{font-size:12px;text-align:center}.holiday-banner a{color:#fff7e9!important}body.holiday-season.phone-experience.home-page .phone-home-copy{padding-top:24px}body.holiday-season .mobile-dock a{color:#67526f!important}body.holiday-season .mobile-dock a[aria-current]{color:#8125b2!important}}
+
+body.holiday-season.home-page .holiday-hero-label{width:fit-content;background:none!important;border:0!important;padding:0!important}
+body.holiday-season.home-page .hero-video-meta span{background:#fffaf0eb!important;color:#654376!important}
+@media(max-width:760px){body.holiday-season.home-page .holiday-banner>a{display:none}body.holiday-season.home-page .holiday-banner{flex-wrap:nowrap;justify-content:center;gap:12px;min-height:48px}body.holiday-season.home-page .holiday-banner>span{font-size:12px}}
+
+/* Readable light-theme links and a photographic festive accent. */
+body.holiday-season :is(.back,.back-link,.eyebrow,.phone-call-link,.text-link,.form-intro a,.form-group legend,.legal-navigation a,.contact-link,.form-card a,.legal-page a,.site-video a,.plan-reference a){color:#74239a!important}
+body.holiday-season:is(.visit-page,.quote-page) .eyebrow{display:inline-block;width:fit-content;background:transparent!important;border:0!important;padding:0!important;color:#8c621b!important}
+body.holiday-season .site-footer a.button{background:#8422bc!important;color:#fffaf2!important}
+body.holiday-season .pill-btn.active,body.holiday-season .pill-btn[aria-pressed=true]{background:#8422bc!important;color:#fffaf2!important;border-color:#8422bc!important}
+.christmas-sprig{width:clamp(290px,38vw,480px);opacity:1}
+@media(max-width:760px){.phone-home-intro .christmas-sprig{width:240px;right:-6px}}
+
+body.holiday-season:is(.visit-page,.quote-page) .eyebrow{display:block;margin-top:12px}
+@media(min-width:761px){body.holiday-season .site-header .brand-official{height:76px;display:flex;align-items:center}body.holiday-season .site-header .brand-official img{height:72px;width:auto;max-height:72px;object-fit:contain}}
