@@ -6,10 +6,27 @@ import { CACHE_RELEASE } from '../lib/cache-release';
 import { applySecurityHeaders } from '../lib/security-headers';
 import { PUBLIC_PAGES, canonicalPath, robotsText, sitemapXml, pageMetadata } from '../lib/seo';
 import { lotCatalogHtml } from '../lib/catalog-index';
+import { siteIsPublic, requiresVisibilityCheck, validAdminSession, unavailablePage } from '../lib/site-visibility';
 
 const worker = {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const url=new URL(request.url);
+    if(url.pathname==='/api/site-status'){
+      try{return Response.json({public:await siteIsPublic(env.DB)},{headers:{'Cache-Control':'no-store'}});}
+      catch{return Response.json({public:false},{status:503,headers:{'Cache-Control':'no-store'}});}
+    }
+    let privatePreview=false;
+    if(requiresVisibilityCheck(url.pathname)){
+      try{
+        if(!await siteIsPublic(env.DB)){
+          privatePreview=url.pathname.startsWith('/api/')&&await validAdminSession(request,env.DB);
+          if(!privatePreview){
+            const unavailable=url.pathname.startsWith('/api/')?Response.json({ok:false,message:'La web no está disponible temporalmente.'},{status:503,headers:{'Cache-Control':'no-store','Retry-After':'3600'}}):unavailablePage();
+            applySecurityHeaders(unavailable.headers);return unavailable;
+          }
+        }
+      }catch{const unavailable=unavailablePage();applySecurityHeaders(unavailable.headers);return unavailable;}
+    }
     if(url.pathname==="/robots.txt")return new Response(robotsText(url.origin),{headers:{"Content-Type":"text/plain; charset=utf-8"}});
     if(url.pathname==="/sitemap.xml")return new Response(sitemapXml(url.origin),{headers:{"Content-Type":"application/xml; charset=utf-8"}});
     const pagePath=canonicalPath(url.pathname);
@@ -51,6 +68,7 @@ const worker = {
     if(/^\/admin(?:\.html)?\/?$/.test(url.pathname))response.headers.set("X-Robots-Tag","noindex, nofollow");
     if(response.status>=400)response.headers.set('X-Robots-Tag','noindex');
     response.headers.set('Cache-Control',publicCacheControl(url.pathname,response.headers.get('Content-Type')||'',response.status));
+    if(privatePreview)response.headers.set('Cache-Control','private, no-store');
     if(url.pathname==='/plano'&&response.status===200)response.headers.set('Cache-Control','public, max-age=0, must-revalidate');
     if(url.pathname==='/sw.js')response.headers.set('Service-Worker-Allowed','/');
     if(response.status===200&&pagePath&&response.headers.get("Content-Type")?.includes("text/html")){

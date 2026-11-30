@@ -316,7 +316,8 @@ async function handleGet(request: Request) {
       if(!authenticated)return json({ok:false,sessionExpired:true,message:'Tu sesión venció. Vuelve a ingresar.'},401);
       const active=await db().prepare('SELECT created,last_seen,agent,expires,token FROM sessions WHERE expires>? ORDER BY created DESC').bind(Date.now()).all<{created:number;last_seen:number;agent:string;expires:number;token:string}>();
       const current=await sha256(readCookie(request,'morada_admin'));
-      return json({ok:true,mfaEnabled:Boolean(await mfaSetting()),sessionDays:90,sessions:active.results.map(row=>({created:row.created,lastSeen:row.last_seen,expires:row.expires,agent:row.agent,current:row.token===current})),events:(await db().prepare('SELECT event,actor,created FROM security_events ORDER BY created DESC LIMIT 50').all()).results});
+      const visibility=await db().prepare("SELECT value FROM settings WHERE key='site_visibility'").first<{value:string}>();
+      return json({ok:true,sitePublic:!visibility||JSON.parse(visibility.value).hidden!==true,mfaEnabled:Boolean(await mfaSetting()),sessionDays:90,sessions:active.results.map(row=>({created:row.created,lastSeen:row.last_seen,expires:row.expires,agent:row.agent,current:row.token===current})),events:(await db().prepare('SELECT event,actor,created FROM security_events ORDER BY created DESC LIMIT 50').all()).results});
     }
     return json({ ok: true, authenticated, passwordSet, mfaEnabled:authenticated?Boolean(await mfaSetting()):undefined, catalog: authenticated ? await catalog(true) : [] });
   }
@@ -517,6 +518,18 @@ async function handlePost(request: Request) {
     return json({ok:true,...(await promotionConfig()).config});
   }
   if(action==='ping')return json({ok:true});
+  if(action==='revoke-all'||action==='site-visibility'){
+    if(action==='site-visibility'&&typeof body.public!=='boolean')return fail('Selecciona si la web debe estar pública u oculta.');
+    const secret=await mfaSetting();if(!secret)return fail('Activa el segundo factor antes de usar este control.',409);
+    if(await limited('security-control:'+await sha256(readCookie(request,'morada_admin')),5))return fail('Demasiados intentos. Espera 15 minutos.',429);
+    const counter=await matchTotp(secret,body.code);
+    if(counter===null||!await consumeCode('used-totp:'+await sha256(secret+':'+counter)))return fail('Código inválido o ya utilizado. Introduce un código nuevo de tu autenticador.',401);
+    const actor=await auditActor(request),event=action==='revoke-all'?'Todas las sesiones cerradas, incluida la actual':body.public?'Web publicada de nuevo':'Web ocultada al público';
+    const mutation=action==='revoke-all'?db().prepare('DELETE FROM sessions'):db().prepare("INSERT INTO settings(key,value) VALUES('site_visibility',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify({hidden:!body.public,updated:now()}));
+    await db().batch([mutation,db().prepare('INSERT INTO security_events(id,event,actor,created) VALUES(?,?,?,?)').bind(crypto.randomUUID(),event,actor,now())]);
+    if(action==='revoke-all')return new Response(JSON.stringify({ok:true,loggedOut:true}),{headers:{'Content-Type':'application/json','Cache-Control':'no-store','Set-Cookie':cookie('morada_admin','')}});
+    return json({ok:true,sitePublic:body.public});
+  }
   if(action==='revoke-others'){
     await db().prepare('DELETE FROM sessions WHERE token<>?').bind(await sha256(readCookie(request,'morada_admin'))).run();await auditEvent(request,'Otras sesiones revocadas');return json({ok:true});
   }

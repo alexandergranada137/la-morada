@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import ts from 'typescript';
+const policy={};new Function('exports',ts.transpile(fs.readFileSync('lib/site-visibility.ts','utf8'),{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}))(policy);
+for(const path of ['/','/index.html','/recorrido','/recorrido.html','/robots.txt','/sitemap.xml','/api/catalogo','/api/contenido','/cotizacion'])assert.equal(policy.requiresVisibilityCheck(path),true,path);
+for(const path of ['/admin','/admin.html','/admin/','/api/admin','/admin-security.js','/premium.css','/assets/image.webp','/sw.js'])assert.equal(policy.requiresVisibilityCheck(path),false,path);
+let value=null,session=null;
+const db={prepare(sql){return {bind(){return this;},async first(){return sql.includes('FROM sessions')?session:value===null?null:{value};}};}};
+assert.equal(await policy.siteIsPublic(db),true);
+value=JSON.stringify({hidden:true});assert.equal(await policy.siteIsPublic(db),false);
+value=JSON.stringify({hidden:false});assert.equal(await policy.siteIsPublic(db),true);
+value='invalid';await assert.rejects(()=>policy.siteIsPublic(db));
+assert.equal(await policy.validAdminSession(new Request('https://morada.test'),db),false);
+assert.equal(await policy.validAdminSession(new Request('https://morada.test',{headers:{Cookie:'morada_admin=forged'}}),db),false);
+session={token:'valid'};assert.equal(await policy.validAdminSession(new Request('https://morada.test',{headers:{Cookie:'morada_admin=real-session'}}),db),true);
+const response=policy.unavailablePage();assert.equal(response.status,503);assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(response.headers.get('retry-after'),'3600');assert.match(await response.text(),/href="\/admin"/);
+console.log('PASS: public surface gating, admin recovery path, fail-closed settings, authenticated API bypass and temporary uncached 503 response.');

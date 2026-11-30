@@ -40,6 +40,13 @@ self.addEventListener('fetch',event=>{
   if(!type)return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
+    if(type.page){
+      // An administrator can hide the site even when this browser has cached HTML.
+      try{
+        const state=await fetch(new URL('/api/site-status',self.location.origin),{cache:'no-store'});
+        if(!state.ok||!(await state.json()).public)return await fetch(event.request,{cache:'no-store'});
+      }catch{return new Response('No se pudo comprobar la disponibilidad de La Morada. Conéctate e inténtalo de nuevo.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});}
+    }
     const cached=await cache.match(type.key);
     const force=event.request.cache==='reload'||event.request.cache==='no-store';
     if(cached&&!force){

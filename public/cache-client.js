@@ -53,3 +53,26 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+
+// Refresh visibility on open tabs too; no private client data is sent or cached.
+(()=>{
+  if(/^\/admin/.test(location.pathname)||location.protocol!=='https:')return;
+  let hidden=false,busy=false;
+  async function check(){
+    if(busy||document.hidden)return;busy=true;
+    try{
+      const response=await fetch('/api/site-status',{cache:'no-store'});
+      const state=await response.json();
+      if(response.ok&&state.public){if(hidden)location.reload();return;}
+      if(!hidden){
+        hidden=true;
+        const main=document.createElement('main'),heading=document.createElement('h1'),copy=document.createElement('p'),admin=document.createElement('a');
+        main.style.cssText='max-width:600px;margin:15vh auto;padding:24px';
+        heading.textContent='Volvemos pronto.';copy.textContent='La página de La Morada no está disponible temporalmente. Vuelve a visitarnos más tarde.';
+        admin.href='/admin';admin.textContent='Acceso del equipo';main.append(heading,copy,admin);document.body.replaceChildren(main);
+      }
+    }catch{/* A failed connection does not create a new visibility decision. */}
+    finally{busy=false;}
+  }
+  check();setInterval(check,30000);window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',check);
+})();
