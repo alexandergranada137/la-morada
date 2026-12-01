@@ -153,3 +153,8 @@ body.holiday-season .scene-panel .scene-options .scene-actions{background:#fffaf
 body.holiday-season .scene-panel .scene-options .scene-actions button{background:#fffaf1!important;color:#54266c!important}
 body.holiday-season .scene-panel .scene-options .scene-actions button[aria-pressed=true]{background:#74239a!important;color:#fffaf2!important}
 body.holiday-season .scene-panel .scene-options .scene-actions button:hover{background:#eadbf0!important;color:#54266c!important}
+
+body.holiday-season .explorer-panel .panel-heading .holiday-page-label{background:var(--christmas-gold)!important;color:#35123f!important}
+body.holiday-season #refreshCatalog{color:#74239a!important}
+body.holiday-season .scene-panel .scene-options .snow-accumulation-status{display:block;padding:10px 12px;color:#54266c!important;font-size:12px;line-height:1.5}
+body.holiday-season .scene-panel .scene-options .scene-actions button:disabled{opacity:1!important;color:#655471!important;background:#f0e6f7!important;cursor:default}

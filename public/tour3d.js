@@ -1,4 +1,4 @@
-import {createChristmasPlan} from './christmas-plan3d.js?v=2';
+import {createChristmasPlan} from './christmas-plan3d.js?v=accumulation3';
 import {createCinematicGrade} from './cinematic-grade3d.js?v=luz-dorada1';
 import {addLotLeisure} from './lot-leisure3d.js?v=scale2';
 import {keepCameraAboveTerrain} from './camera-clearance3d.js';
@@ -38,7 +38,7 @@ const camera = new THREE.PerspectiveCamera(42,1,2,3200);
 let renderer;
 try { renderer = new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}); }
 catch { loading.textContent = 'El 3D no está disponible en este dispositivo. Usa la lista para consultar los lotes.'; }
-let controls, cinematicGrade, christmasPlan;
+let controls, cinematicGrade, christmasPlan, snowStatus, snowPercent=-1;
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.shadowMap.enabled = true;
@@ -481,14 +481,14 @@ async function initialize(){
       try{if(assets[2].status!=='fulfilled')throw new Error('landscape');const landscape=buildLandscape(scene,terrain,assets[2].value,lots,ground,{statusFor:lotState,palette,numbersVisible:()=>numbersEnabled,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy())});landscapeVisual=landscape;createPlaceMarkers();seasonalTheme.setLayout(assets[2].value,landscape);lotMeshes.forEach(applyRaisedLotMaterial);const toggle=$('#contextToggle');toggle.hidden=false;toggle.onclick=()=>{landscape.context.visible=!landscape.context.visible;toggle.setAttribute('aria-pressed',String(landscape.context.visible));landscape.repaint();changed=true;};}catch(error){console.error('Landscape loading failed',error);ground.material.map=null;ground.material.color.set('#b6a48c');ground.material.onBeforeCompile=()=>{};ground.material.customProgramCacheKey=()=> 'basic-plan-fallback';ground.material.needsUpdate=true;for(const mesh of lotMeshes.values()){mesh.material[0].visible=true;mesh.material[0].map=lotState(mesh.userData)==='available'?grass:null;mesh.material[0].needsUpdate=true;}}
     }
     if(renderer&&landscapeVisual?.park){
-      christmasPlan=createChristmasPlan(scene,{terrain,park:landscapeVisual.park,lots,mobile:mobileLayout.matches});
+      christmasPlan=createChristmasPlan(scene,{terrain,park:landscapeVisual.park,lots,roads:roadSurfaces,mobile:mobileLayout.matches});
       if(christmasPlan){
         const actions=document.querySelector('.scene-actions');
         const treeButton=document.createElement('button');treeButton.type='button';treeButton.textContent='Ver árbol de Navidad';treeButton.onclick=()=>{treeButton.closest('details')?.removeAttribute('open');const target=christmasPlan.target;moveCamera(target.clone().add(new THREE.Vector3(85,100,120)),target);};actions.append(treeButton);
         const snowButton=document.createElement('button');snowButton.type='button';let snowPaused=reducedMotion.matches;
-        const syncSnow=()=>{christmasPlan.setPaused(snowPaused);snowButton.textContent=snowPaused?'Activar nieve':'Pausar nieve';snowButton.setAttribute('aria-pressed',String(!snowPaused));};
-        snowButton.onclick=()=>{snowPaused=!snowPaused;syncSnow();changed=true;};reducedMotion.addEventListener('change',()=>{snowPaused=reducedMotion.matches;syncSnow();changed=true;});syncSnow();actions.append(snowButton);
-        const note=document.querySelector('.model-note');note.append(' Árbol y nieve: decoración navideña virtual.');
+        const syncSnow=()=>{christmasPlan.setPaused(snowPaused);snowButton.disabled=reducedMotion.matches;snowButton.textContent=reducedMotion.matches?'Nieve estática':snowPaused?'Activar nieve':'Pausar nieve';snowButton.setAttribute('aria-pressed',String(!snowPaused));};
+        snowButton.onclick=()=>{snowPaused=!snowPaused;syncSnow();changed=true;};reducedMotion.addEventListener('change',()=>{snowPaused=reducedMotion.matches;syncSnow();changed=true;});syncSnow();actions.append(snowButton);snowStatus=document.createElement('small');snowStatus.className='snow-accumulation-status';snowStatus.setAttribute('aria-live','off');snowStatus.textContent='Nieve acumulada: 0 % del límite';actions.append(snowStatus);
+        const note=document.querySelector('.model-note');note.append(' Árbol y nieve: decoración navideña virtual. La nieve se acumula en zonas comunes hasta un límite suave en unos dos minutos de nevada activa; conserva los colores de los lotes.');
         renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
       }
     }
@@ -527,7 +527,7 @@ if(renderer){
      }
    }});
  new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;const widthChanged=Math.abs(w-sceneWidth)>40;sceneWidth=w;sceneHeight=h;renderer.setSize(w,h);camera.aspect=w/h;if(w>760)camera.setViewOffset(w,h,-165,0,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();if(projectRadius&&widthChanged){const vertical=THREE.MathUtils.degToRad(camera.fov),horizontal=2*Math.atan(Math.tan(vertical/2)*camera.aspect);radius=projectRadius/Math.sin(Math.min(vertical,horizontal)/2)*.95;controls.maxDistance=mobileLayout.matches?Math.max(900,radius*1.45):900;if(!selected&&!flying)setView(view);}changed=true;}).observe(host);
- let last=performance.now();renderer.setAnimationLoop(t=>{const dt=Math.min((t-last)/1000,.05);last=t;if(document.hidden)return;if(cameraMove){const f=Math.min((t-cameraMove.started)/850,1),ease=1-(1-f)**3;camera.position.lerpVectors(cameraMove.from,cameraMove.to,ease);controls.target.lerpVectors(cameraMove.fromTarget,cameraMove.target,ease);if(f===1)cameraMove=null;changed=true;}if(flying){phase+=dt*.1;camera.position.set(center.x+Math.sin(phase)*radius,center.y+radius*.72,center.z+Math.cos(phase)*radius);controls.target.copy(center);changed=true;}controls.update();if(projectRadius&&scene.fog){const clearDistance=camera.position.distanceTo(center)-projectRadius*.15;scene.fog.near=Math.max(350,clearDistance);scene.fog.far=scene.fog.near+Math.max(1000,projectRadius*3.4);}if(keepCameraAboveTerrain(camera,controls,terrain))changed=true;if(changed)updatePlaceMarkers();const labelsAnimating=updateFloatingLabels(t,dt);const themeAnimating=seasonalTheme.tick(t);const snowAnimating=christmasPlan?.tick(dt,reducedMotion.matches);if(changed||labelsAnimating||themeAnimating||snowAnimating){if(changed)renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);cinematicGrade.apply(view==='top'?.40:.86);changed=false;}});
+ let last=performance.now();renderer.setAnimationLoop(t=>{const dt=Math.min((t-last)/1000,.05);last=t;if(document.hidden)return;if(cameraMove){const f=Math.min((t-cameraMove.started)/850,1),ease=1-(1-f)**3;camera.position.lerpVectors(cameraMove.from,cameraMove.to,ease);controls.target.lerpVectors(cameraMove.fromTarget,cameraMove.target,ease);if(f===1)cameraMove=null;changed=true;}if(flying){phase+=dt*.1;camera.position.set(center.x+Math.sin(phase)*radius,center.y+radius*.72,center.z+Math.cos(phase)*radius);controls.target.copy(center);changed=true;}controls.update();if(projectRadius&&scene.fog){const clearDistance=camera.position.distanceTo(center)-projectRadius*.15;scene.fog.near=Math.max(350,clearDistance);scene.fog.far=scene.fog.near+Math.max(1000,projectRadius*3.4);}if(keepCameraAboveTerrain(camera,controls,terrain))changed=true;if(changed)updatePlaceMarkers();const labelsAnimating=updateFloatingLabels(t,dt);const themeAnimating=seasonalTheme.tick(t);const snowAnimating=christmasPlan?.tick(dt,reducedMotion.matches);if(snowStatus){const percent=Math.round(christmasPlan.accumulation/.65*100);if(percent!==snowPercent){snowPercent=percent;snowStatus.textContent=`Nieve acumulada: ${percent} % del límite`;}}if(changed||labelsAnimating||themeAnimating||snowAnimating){if(changed)renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);cinematicGrade.apply(view==='top'?.40:.86);changed=false;}});
  window.addEventListener('pagehide',()=>{christmasPlan?.dispose();seasonalTheme.dispose();renderer.setAnimationLoop(null);controls.dispose();cinematicGrade.dispose();renderer.dispose();},{once:true});
 }
 initialize();
