@@ -42,7 +42,7 @@
  .phone-experience.home-page #miradas {order:1}
  .phone-experience.home-page #espacios {order:2}
  .phone-experience.home-page #detalles {order:3}
- .phone-experience .hero :is(h1,.holiday-hero-subtitle) {font-size:29px!important;line-height:1.13!important}
+ .phone-experience .hero :is(h1,.project-hero-subtitle) {font-size:29px!important;line-height:1.13!important}
  .phone-experience .hero-copy {padding-inline:20px!important}
  .phone-experience .hero-cash-offer {border-radius:8px!important}
  .phone-experience .hero-offer-value {font-size:38px!important}
@@ -50,7 +50,7 @@
  .phone-experience .home-section h2 {font-size:28px!important;line-height:1.2}
  .phone-experience .form-card {border:0!important;border-radius:8px!important;padding:20px 16px!important}
  .phone-experience.explorer-page {padding-bottom:calc(68px + env(safe-area-inset-bottom,0px));overflow-x:clip}
- .phone-experience.explorer-page>.site-header,.phone-experience.explorer-page>.holiday-banner {display:none!important}
+ .phone-experience.explorer-page>.site-header,.phone-experience.explorer-page>.project-banner {display:none!important}
  .phone-experience .explorer {display:block!important;padding:0!important;margin:0!important;width:100%;max-width:none;min-height:0}
  .phone-experience .explorer-panel {display:none!important}
  .phone-experience .phone-explorer {display:flex;flex-direction:column;position:relative;width:100%;background:#151219;min-height:0}

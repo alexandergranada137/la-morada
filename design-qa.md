@@ -45,3 +45,13 @@ Acumulación progresiva sobre parque y corredores CAD mediante máscara local. T
 Durante QA apareció un fallo del shader de acumulación por un identificador reservado; corregido y vuelto a comprobar en WebGL real, sin errores nuevos. Evidencia: .backups/product-design/07-snow-start.png y 08-snow-settled.png; se inspeccionó la capa en 20 %, 72 %, 99 % y 100 % del límite. La captura de inicio usa una vista distinta: referencia de progreso, no comparación de píxeles. Pausa comprobada en 42 %, sin avance durante la pausa. El mapa no desborda a 320 ni a 375 px. Los copos ahora tienen tamaño acotado según profundidad para evitar tapar el plano cuando se aleja.
 
 Pruebas automatizadas: crecimiento intermedio, límite sostenido, continuación de caída al alcanzar el límite, pausa, movimiento reducido, entradas de tiempo inválidas y liberación de recursos.
+
+## Diseño habitual y elección de apariencia
+
+Retirada la campaña navideña de portada y plano: sin árbol, nevada, acumulación, adornos, franja ni mensajes festivos. Retirados sus archivos públicos y la prueba de la escena estacional. La noticia NAVIDAD EN LA MORADA se despublicó conservando el registro; copia del estado anterior en .backups/normal-theme-news-before.json. No hay promociones navideñas activas en el catálogo.
+
+Nuevo sistema de apariencia con variables semánticas. Preferencia morada-color-mode en almacenamiento local, compatibilidad con preferencia del sistema cuando no hay selección previa y sincronización entre controles y pestañas. Icono sol/luna accesible en encabezado y pie; cambio sin recargar ni restablecer el lote o los importes. Documentada la preferencia en Cookies. Tema oscuro con fondo RGB(0,0,0) verificado en navegador. Eliminados bordes y sombras decorativos de superficies principales; se mantienen indicadores de foco de teclado. Degradado del video limitado al 64 % izquierdo con desvanecimiento hacia transparencia; el resto de la imagen permanece libre del degradado.
+
+Revisión visual en claro/oscuro, PC y móvil; portadas, cotización, ficha, opciones del plano, noticias, contacto y preferencias de cookies. Ajustados textos heredados y botones de acción. Escaneo orientativo de contraste para fondos planos sin incidencias nuevas en las vistas móviles finales comprobadas; los textos sobre imágenes se revisaron visualmente. No supone una certificación integral de accesibilidad. Portada sin desbordamiento: contenido 360 px a viewport 375 y 305 px a viewport 320. Conservación de cotización comprobada: USD 517,22/mes antes y después de cambiar tema, mismo lote.
+
+Pruebas: tests/appearance.mjs, SEO, caché, manejo de respuestas del administrador, seguridad del acceso y compilación. Publicación en Cloudflare y fuente en GitHub.

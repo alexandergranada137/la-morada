@@ -1,0 +1,129 @@
+/* Shared, non-seasonal appearance. Both modes use the same semantic surfaces. */
+:root{--color-bg:#ffffff;--color-surface:#ffffff;--color-inset:#f4f0f7;--color-control:#efe8f4;--color-hover:#e6daee;--color-ink:#35263e;--color-heading:#492659;--color-muted:#655b6e;--color-line:#d7cadd;--color-border:#9b81ac;--color-link:#70229a;--color-brand:#7926a7;--color-selected:#eaddf3;--hero-wash:linear-gradient(90deg,#faf7fff5 0%,#f3ecf5df 48%,#faf7ff20 85%);color-scheme:light;background:var(--color-bg)}
+:root[data-color-mode=dark]{--color-bg:#000000;--color-surface:#101012;--color-inset:#070708;--color-control:#1d1b20;--color-hover:#2a262e;--color-ink:#f6f0fb;--color-heading:#f3e9fa;--color-muted:#cbbfd5;--color-line:#584561;--color-border:#90769f;--color-link:#dfb5fa;--color-brand:#9238c7;--color-selected:#4d2b62;--hero-wash:linear-gradient(90deg,#17101df2 0%,#201329d9 48%,#21152733 85%);color-scheme:dark}
+body.site-themed{--ui-night:var(--color-bg);--ui-panel:var(--color-surface);--ui-inset:var(--color-inset);--ui-control:var(--color-control);--ui-control-hover:var(--color-hover);--ui-white:var(--color-ink);--ui-muted:var(--color-muted);--ui-lilac:var(--color-link);--ui-divider:var(--color-line);--ui-field-border:var(--color-border);--ink:var(--color-ink);--muted:var(--color-muted);--paper:var(--color-bg);--line:var(--color-line);--purple:var(--color-link);--deep:var(--color-heading);--brand:var(--color-brand);--brand-dark:#631b88;--brand-gradient:linear-gradient(110deg,#8422bc,#631390);--home-ink:var(--color-ink);--home-muted:var(--color-muted);--home-surface:var(--color-bg);background:var(--color-bg);color:var(--color-ink)}
+body.site-themed .site-header{background:var(--color-bg);border-color:var(--color-line);gap:24px}
+body.site-themed .site-header nav a{color:var(--color-ink)}
+body.site-themed .site-header nav a[aria-current]{color:var(--color-link)}
+body.site-themed .site-header nav a[aria-current]:after{background:var(--color-link)}
+body.site-themed .brand-official img{background:none!important;padding:0!important;border-radius:0!important;object-fit:contain}
+:root[data-color-mode=light] .brand-official img{mix-blend-mode:multiply}
+body.site-themed .site-header :is(.brand-official,.brand-official img){height:72px;width:auto}
+.appearance-switch{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;width:44px;height:44px;min-height:44px;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:var(--color-ink)!important;cursor:pointer;border-radius:50%;font:inherit}
+body.site-themed .appearance-switch select{width:auto!important;min-width:92px;max-width:125px;min-height:44px;margin:0!important;padding:8px 26px 8px 12px!important;font-size:14px!important;border:1px solid var(--color-border)!important;border-radius:8px;background:var(--color-surface)!important;color:var(--color-ink)!important}
+body.site-themed .site-footer>.appearance-switch{margin-top:20px!important}
+body.site-themed :is(a,button,select,input,textarea,summary):focus-visible{outline:3px solid var(--color-link);outline-offset:4px}
+body.site-themed.home-page .hero{min-height:650px;padding-top:64px;padding-bottom:115px}
+body.site-themed.home-page .hero:before{background:var(--hero-wash)}
+body.site-themed.home-page .hero-copy{position:relative;z-index:3;width:min(660px,70%)}
+body.site-themed.home-page .hero h1{margin:0 0 22px}
+body.site-themed.home-page .project-hero-label{display:block;width:fit-content;font:600 13px/1.5 'Nunito Morada','Segoe UI',sans-serif;letter-spacing:.04em;color:var(--color-muted)!important;margin-bottom:24px;background:none!important;padding:0!important}
+body.site-themed.home-page .hero .project-headline{display:block;font:750 clamp(42px,5.3vw,74px)/1.08 'Nunito Morada','Segoe UI',sans-serif!important;letter-spacing:-.045em!important;text-transform:none!important;color:var(--color-heading)!important;text-shadow:none!important;max-width:17ch}
+body.site-themed.home-page .hero .project-hero-subtitle{display:block;margin-top:24px;font:500 16px/1.5 'Nunito Morada','Segoe UI',sans-serif!important;letter-spacing:0;color:var(--color-ink)!important}
+body.site-themed .home-invitation{font-size:15px;line-height:1.6;color:var(--color-muted)!important;margin:0 0 24px;max-width:40ch}
+body.site-themed .hero-buying li{background:var(--color-surface)!important;border-color:var(--color-line)!important}
+body.site-themed .hero-buying :is(span,strong){color:var(--color-ink)!important}
+body.site-themed .hero-actions .hero-visit{color:var(--color-link)!important}
+body.site-themed.home-page .hero-video-meta span{background:var(--color-surface)!important;color:var(--color-muted)!important}
+body.site-themed :is(.site-header .nav-cta,.home-primary,.phone-home-primary,.primary,.phone-selected,.phone-search,.site-footer a.button){background:var(--color-brand)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
+body.site-themed :is(.primary,.home-primary,.phone-home-primary,.site-header .nav-cta):hover{background:#681c92!important;color:#fff!important}
+body.site-themed :is(.primary,.home-primary) span{color:inherit!important}
+body.site-themed :is(.section-kicker,.ui-kicker,.text-link,.eyebrow,.back,.back-link,.page-back,.reference-link,.legal-navigation a,.contact-link,.form-card a,.legal-page a,.site-video a,.plan-reference a,.form-intro a,.form-group legend,.gallery-footnote a,.amenity-card-detail a,.home-community header a,.story-toggle,.share-lot,.project-documents-link,.filter-feedback button,#refreshCatalog){color:var(--color-link)!important}
+body.site-themed :is(.project-documents-link,.gallery-footnote a,.text-link) span{color:inherit!important}
+body.site-themed:is(.visit-page,.quote-page) .eyebrow{display:block;background:none!important;border:0!important;padding:0!important;margin-top:12px}
+body.site-themed :is(.home-community-entries>a,.gallery-panel figure,.amenity-card,.home-lot-finder,.model-details,.phone-lot-summary,.map-consent,.form-card,.quote-card,.quote-context-note,.quote-state,.visit-card,.contact-panel,.contact-location,.contact-bottom,.community-empty,.legal-page,.site-video,.plan-reference,.lot-card,.explorer-panel,.phone-sheet,.ui-next-step,.terrain-preview,.terrain-video-dialog,.project-distribution,.project-infrastructure,.story,.privacy-dialog){background:var(--color-surface)!important;color:var(--color-ink)!important;border-color:var(--color-line)!important}
+body.site-themed :is(.form-card,.legal-page,.visit-card,.contact-panel,.contact-bottom,.site-video,.plan-reference,.lot-card,.model-details,.phone-sheet,.ui-next-step,.story,.privacy-dialog) :is(h1,h2,h3,h4,p,strong,small,label,summary,dt,dd,span,figcaption){color:var(--color-ink)!important}
+body.site-themed :is(.home-community-entries h3,.section-heading h2,.project-details-copy h2,.project-faq h3,.project-faq summary,.project-facts dd,.project-infrastructure h3,.amenity-card strong){color:var(--color-heading)!important}
+body.site-themed :is(.home-community-entries p,.home-community-entries>a span,.project-details-copy>p,.project-faq p,.project-infrastructure p,.project-facts dt,.phone-lot-hint,.phone-lot-hint span,.gallery-panel figcaption>span){color:var(--color-muted)!important}
+body.site-themed :is(input,select,textarea){background:var(--color-surface)!important;color:var(--color-ink)!important;border-color:var(--color-border)!important;accent-color:var(--color-brand)}
+body.site-themed :is(input,textarea)::placeholder{color:var(--color-muted)!important;opacity:1}
+body.site-themed :is(.secondary,.quiet-button,.quiet-button-light,.pill-btn,.scene-options,.view-switch,.scene-toolbar,.zoom-controls,.scene-footer,.legend,.community-filters,.coupon-entry,.simulator-card,.sim-results,.lot-facts,.filter-disclosure,.legal-footer-links){background:var(--color-inset)!important;color:var(--color-ink)!important;border-color:var(--color-line)!important}
+body.site-themed :is(.phone-sheet,.phone-lot-summary,.scene-toolbar,.zoom-controls,.scene-footer,.legend,.legal-footer-links) :is(p,span,small,label,button,a){color:var(--color-ink)!important}
+body.site-themed :is(.secondary,.quiet-button,.quiet-button-light,.pill-btn,.scene-toolbar button,.zoom-controls button):hover{background:var(--color-hover)!important;color:var(--color-ink)!important}
+body.site-themed .phone-explorer-heading :is(h1,p){color:var(--color-ink)!important}
+body.site-themed .scene-panel .scene-options .scene-actions{background:var(--color-surface)!important;border:1px solid var(--color-border)!important}
+body.site-themed .scene-panel .scene-options .scene-actions button{background:var(--color-surface)!important;color:var(--color-ink)!important}
+body.site-themed .scene-panel .scene-options .scene-actions button[aria-pressed=true]{background:var(--color-brand)!important;color:#fff!important}
+body.site-themed .scene-toolbar .view-switch :is(#perspective,#topView){background:var(--color-surface)!important;color:var(--color-ink)!important;border:1px solid var(--color-border)!important}
+body.site-themed .scene-toolbar .view-switch :is(#perspective,#topView)[aria-pressed=true]{background:var(--color-selected)!important;color:var(--color-ink)!important}
+body.site-themed .project-page-label{background:var(--color-selected)!important;color:var(--color-ink)!important}
+body.site-themed .site-footer{background:var(--color-inset)!important;border-color:var(--color-line)!important}
+body.site-themed .site-footer :is(p,small,a,.quick-tour-replay,.developer-credit span){color:var(--color-muted)!important}
+body.site-themed .site-footer a.button,body.site-themed .ui-next-step a.button{background:var(--color-brand)!important;color:#fff!important}
+body.site-themed .developer-credit img{filter:brightness(0);opacity:.8}
+:root[data-color-mode=dark] body.site-themed .developer-credit img{filter:brightness(0) invert(1)}
+body.site-themed.home-page .gallery-tabs button{color:var(--color-muted)!important}
+body.site-themed.home-page .gallery-tabs button[aria-selected=true]{color:var(--color-link)!important;border-bottom-color:var(--color-link)!important}
+body.site-themed .amenity-card .amenity-render-label{background:#35263ef2!important;color:#fff!important}
+body.site-themed .skip,body.site-themed .skip:focus{background:var(--color-surface)!important;color:var(--color-ink)!important}
+body.site-themed .mobile-dock{background:var(--color-bg)!important;border-color:var(--color-line)!important}
+body.site-themed .mobile-dock a{color:var(--color-muted)!important}
+body.site-themed .mobile-dock a[aria-current]{background:var(--color-selected)!important;color:var(--color-link)!important}
+body.site-themed .mobile-dock a[aria-current]:before{background:var(--color-link)!important}
+body.site-themed .phone-explorer{background:var(--color-bg)!important}
+body.site-themed :is(#lotInfo .lot-price,#phoneLot #lotInfo .lot-price,.phone-lot-summary [data-phone-price]){color:var(--color-link)!important;font-weight:750}
+body.site-themed #phoneLot #lotInfo :is(h2,p,.lot-facts,.price-list-label,.price-final-label,.lot-original-price){color:var(--color-ink)!important}
+body.site-themed #phoneLot #lotInfo a.primary{color:#fff!important}
+body.site-themed.quote-page #simulatorCard .sim-stat.highlight{background:#54206c!important;border:1px solid #70229a!important}
+body.site-themed.quote-page #simulatorCard .sim-stat.highlight :is(small,strong,span){color:#fffaf2!important;opacity:1!important}
+body.site-themed.quote-page #simulatorCard .sim-stat.highlight strong{color:#f3deff!important;font-size:clamp(24px,6.8vw,32px)!important;line-height:1.25;overflow-wrap:anywhere}
+body.site-themed.quote-page #simulatorCard .sim-stat:not(.highlight) :is(small,strong,span){color:var(--color-ink)!important;opacity:1!important}
+body.site-themed.quote-page #simulatorCard .sim-footnote{color:var(--color-muted)!important;font-size:13px;line-height:1.6}
+body.site-themed.quote-page #simulatorCard .pill-btn{font-size:13px!important;min-height:44px;color:var(--color-ink)!important;background:var(--color-control)!important}
+body.site-themed.quote-page #simulatorCard .pill-btn:is(.active,[aria-pressed=true]){background:var(--color-brand)!important;color:#fff!important}
+body.site-themed.admin-body :is(.admin-shell,.admin-nav-bar){background:var(--color-bg);color:var(--color-ink)}
+body.site-themed.admin-body :is(.admin-login,.kpi-card,.security-card,.admin-activity,.table-wrap){background:var(--color-surface)!important;color:var(--color-ink)!important;border-color:var(--color-line)!important}
+@media(max-width:1000px) and (min-width:761px){body.site-themed .site-header{gap:14px;padding-inline:24px}body.site-themed .site-header nav{gap:16px}body.site-themed .site-header nav a{font-size:12px}.appearance-switch>span{display:none}}
+@media(max-width:760px){
+ body.site-themed .site-header{justify-content:space-between!important;padding:8px 18px!important;gap:12px;min-height:68px}
+ body.site-themed .site-header :is(.brand-official,.brand-official img){height:52px}
+ .appearance-switch>span{font-size:12px}.site-header .appearance-switch>span{display:none}
+ body.site-themed.phone-experience.home-page .phone-home-intro{position:relative;overflow:hidden;background:var(--color-bg)!important;padding-bottom:24px;border-bottom:1px solid var(--color-line)}
+ body.site-themed.phone-experience.home-page .phone-home-intro>figure{margin:0;position:relative;height:auto;aspect-ratio:16/10;overflow:hidden}
+ body.site-themed.phone-experience.home-page .phone-home-intro>figure img{width:100%;height:100%;object-fit:cover}
+ body.site-themed.phone-experience.home-page .phone-home-copy{position:relative;padding:24px 22px 0}
+ body.site-themed.phone-experience.home-page .phone-home-copy .phone-home-title{font:750 clamp(34px,9.4vw,46px)/1.08 'Nunito Morada','Segoe UI',sans-serif!important;letter-spacing:-.045em!important;text-transform:none;color:var(--color-heading)!important;margin:0 0 20px!important}
+ body.site-themed .phone-home-eyebrow{color:var(--color-muted)!important;font-size:12px!important;margin-bottom:16px!important}
+ body.site-themed.phone-experience.home-page .phone-home-copy .phone-home-subtitle{color:var(--color-ink)!important;font-size:14px!important;font-weight:500!important;line-height:1.5;margin:0 0 14px!important}
+ body.site-themed .phone-home-invitation{color:var(--color-muted)!important;font-size:14px!important;line-height:1.6!important;margin:0 0 24px!important}
+ body.site-themed .phone-home-visit{color:var(--color-link)!important}
+ body.site-themed.quote-page #simulatorCard .sim-stat{padding:16px!important}
+ body.site-themed.quote-page #simulatorCard :is(.sim-row,.pill-group){flex-wrap:wrap;gap:8px}
+ body.site-themed.quote-page #simulatorCard .sim-stat :is(small,span){font-size:13px!important;line-height:1.5}
+ body.site-themed #phoneLot #lotInfo .lot-price{font-size:clamp(26px,8vw,34px)!important;overflow-wrap:anywhere}
+ body.site-themed #phoneLot #lotInfo :is(p,.lot-facts){font-size:14px!important;line-height:1.6}
+}
+@media print{.appearance-switch{display:none!important}:root[data-color-mode=dark]{--color-bg:#fff;--color-surface:#fff;--color-ink:#222;--color-heading:#222;--color-muted:#444}}
+
+/* Quiet surfaces, pure-black dark mode, and a localized video scrim. */
+body.site-themed .appearance-switch:hover{background:var(--color-control)!important}
+body.site-themed :is(.site-header,.site-footer,.form-card,.quote-card,.visit-card,.contact-panel,.contact-location,.contact-bottom,.community-empty,.legal-page,.site-video,.plan-reference,.lot-card,.explorer-panel,.phone-sheet,.ui-next-step,.terrain-preview,.terrain-video-dialog,.project-distribution,.project-infrastructure,.story,.privacy-dialog,.mobile-dock,.home-reading,.home-project-note,.model-details,.phone-home-intro,.phone-lot-summary,.hero-buying li,.gallery-tabs,.community-filters,.simulator-card,.coupon-entry,.sim-stat,.form-group,.phone-sheet .currency-switch,.scene-toolbar,.scene-options,.scene-actions,.view-switch,.zoom-controls,.legend-disclosure,.legal-footer-links){border:0!important;box-shadow:none!important}
+body.site-themed :is(input,select,textarea){border:0!important;background:var(--color-control)!important}
+body.site-themed :is(.button,.primary,.secondary,.quiet-button,.pill-btn){border:0!important;box-shadow:none!important}
+body.site-themed .button{background:var(--color-brand)!important;color:#fff!important}
+body.site-themed.home-page .hero:before{inset:0 auto 0 0;width:64%;background:linear-gradient(90deg,#fffffff5 0%,#ffffffe8 80%,#ffffff00 100%)}
+:root[data-color-mode=dark] body.site-themed.home-page .hero:before{background:linear-gradient(90deg,#000000ed 0%,#000000c9 80%,#00000000 100%)}
+body.site-themed.home-page .hero-copy{width:min(660px,56%)}
+body.site-themed.home-page .hero .project-headline{font-size:clamp(42px,4.8vw,68px)!important;max-width:16ch}
+body.site-themed.home-page .hero-actions a{white-space:nowrap;flex:0 0 auto;gap:10px!important;width:auto!important}
+body.site-themed.home-page .hero-actions .purchase-icon{width:20px!important;height:20px!important;flex:0 0 20px}
+body.site-themed.home-page .project-map{width:100%!important;max-width:100%!important;min-width:0;margin-inline:0!important;box-sizing:border-box}
+body.site-themed.home-page :is(.terrain-preview small,.section-heading>p,.gallery-footnote p,.home-project-note){color:var(--color-muted)!important}
+body.site-themed.home-page :is(.finder-title,.home-reading>summary,.gallery-panel figcaption strong){color:var(--color-ink)!important}
+body.site-themed.quote-page .form-layout .form-intro>p{color:var(--color-muted)!important}
+body.site-themed.quote-page #quoteForm .form-step{background:var(--color-control)!important;color:var(--color-ink)!important}
+body.site-themed.quote-page .form-layout .form-intro .quote-context-note a{color:var(--color-link)!important}
+body.site-themed .legend-disclosure>summary,body.site-themed #loading{background:var(--color-surface)!important;color:var(--color-ink)!important;border:0!important}
+body.site-themed #loading :is(p,span){color:var(--color-muted)!important}
+body.site-themed.quote-page #simulatorCard .sim-stat{border:0!important}
+body.site-themed .scene-panel .scene-options .scene-actions,body.site-themed .scene-toolbar .view-switch :is(#perspective,#topView){border:0!important}
+@media(max-width:760px){body.site-themed.home-page .hero-copy{width:100%}body.site-themed .site-header .appearance-switch{margin:0!important}}
+
+body.site-themed :is(.scene-panel,.admin-login,.admin-activity,.security-card,.kpi-card,.table-wrap){border:0!important;box-shadow:none!important}
+
+body.site-themed.interface-page :is(.form-intro,.contact-layout>div,.community-intro>div,.page-intro)>p{color:var(--color-muted)!important}
+body.site-themed .community-filters button{background:var(--color-control)!important;color:var(--color-ink)!important;border:0!important}
+body.site-themed .community-filters button[aria-pressed=true]{background:var(--color-brand)!important;color:#fff!important}
+body.site-themed :is(.chat-pill,.contact-links a){background:var(--color-control)!important;color:var(--color-ink)!important;border:0!important}
+body.site-themed.admin-body :is(h1,h2,h3,label,.admin-nav-bar a){color:var(--color-ink)!important}
+body.site-themed.admin-body :is(.admin-subtitle,#authHelp,.field-help){color:var(--color-muted)!important}

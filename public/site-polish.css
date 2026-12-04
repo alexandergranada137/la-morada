@@ -34,7 +34,7 @@ body.home-page .site-footer .button {background:none;border:0;box-shadow:none;co
   .admin-body .lead-record>summary:hover {background:#e9dfee55}
 }
 @media(max-width:760px) {
-  body.holiday-season .site-header,body .site-header {position:relative;inset:auto;transform:none;opacity:1;transition:none;justify-content:center}
+  body.site-themed .site-header,body .site-header {position:relative;inset:auto;transform:none;opacity:1;transition:none;justify-content:center}
   body .site-header.mobile-header-hidden {transform:none;opacity:1;pointer-events:auto}
   .site-header .navigation-toggle {display:none!important}
   .site-header nav[hidden] {display:none!important}

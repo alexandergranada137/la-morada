@@ -12,10 +12,10 @@
   --amber-light:#fff8e1;
   --red:#c62828;
   --red-light:#ffebee;
-  --holiday-ink:#110b12;
-  --holiday-ruby:#bb1737;
-  --holiday-ruby-dark:#8d0f29;
-  --holiday-silver:#e6e1e4;
+  --ui-ink:#110b12;
+  --ui-ruby:#bb1737;
+  --ui-ruby-dark:#8d0f29;
+  --ui-silver:#e6e1e4;
   --shadow-ruby:0 18px 48px #62102524;
   --wa-green:#25d366;
   --wa-dark:#128c7e;
@@ -48,7 +48,7 @@ nav .nav-cta:hover{background:#704684;transform:translateY(-1px)}
 nav .nav-cta span{margin-left:12px}
 
 .eyebrow{display:block;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--purple);text-transform:uppercase}
-.eyebrow.black{color:var(--holiday-ruby)}
+.eyebrow.black{color:var(--ui-ruby)}
 h1,h2,h3,p{margin-top:0}
 h1{font-size:clamp(40px,5vw,76px);font-weight:400;line-height:1.06;letter-spacing:-3px;margin:24px 0}
 h1 em{font:italic 1.07em Georgia,serif;color:#805a94}
@@ -239,7 +239,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--purple);background:wh
 .sim-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:white;padding:14px;border-radius:8px;border:1px solid #decde4;margin-top:16px}
 .sim-stat small{display:block;font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.8px}
 .sim-stat strong{display:block;font-size:18px;color:var(--deep);margin-top:4px}
-.sim-stat.highlight strong{color:var(--holiday-ruby)}
+.sim-stat.highlight strong{color:var(--ui-ruby)}
 .sim-footnote{display:block;margin-top:10px;font-size:10px;color:var(--muted);line-height:1.4}
 
 /* Trust grid */
@@ -258,7 +258,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--purple);background:wh
 .quote-price-row{display:flex;align-items:baseline;gap:12px}
 .quote-price-row strong{font-size:26px;color:var(--deep)}
 .quote-price-row del{color:#776c7d;font-size:14px}
-.quote-price-row em{font-style:normal;color:var(--holiday-ruby);font-weight:700;font-size:12px}
+.quote-price-row em{font-style:normal;color:var(--ui-ruby);font-weight:700;font-size:12px}
 .quote-details-row{display:flex;gap:20px;margin-top:8px;font-size:11px;color:var(--muted);border-top:1px solid rgba(0,0,0,0.06);padding-top:6px}
 .quote-details-row b{color:var(--ink)}
 
