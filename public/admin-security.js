@@ -6,11 +6,11 @@
  const originalFetch=window.fetch.bind(window);
  function lock(message){window.dispatchEvent(new Event('morada:session-expired'));if(message)document.querySelector('#authMessage').textContent=message;}
  window.fetch=async(...args)=>{const response=await originalFetch(...args);if(response.status===401){try{const data=await response.clone().json();if(data.sessionExpired&&!dashboard.hidden)lock();}catch{}}return response;};
- async function request(body){const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw new Error(data.message||'No se pudo completar la operación.');return data;}
+ async function request(body){const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return window.MoradaAdminResponse(r);}
  async function run(form,work){const buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);status.textContent='Procesando…';try{await work();}catch(error){status.textContent=error.message;}finally{buttons.forEach(b=>b.disabled=false);}}
  function clearSensitive(){for(const form of panel.querySelectorAll('form'))form.reset();for(const id of ['mfaSecret','recoveryCodes','sessionsList','securityEvents'])panel.querySelector('#'+id).replaceChildren();panel.querySelector('#mfaEnrollment').hidden=true;panel.querySelector('#recoveryBox').hidden=true;}
  async function refreshSecurity(){
-  const r=await fetch('/api/admin?view=security',{cache:'no-store'}),data=await r.json();if(!r.ok){status.textContent=data.message;return;}
+  const r=await fetch('/api/admin?view=security',{cache:'no-store'}),data=await window.MoradaAdminResponse(r);
   mfaEnabled=data.mfaEnabled;panel.querySelector('#mfaState').textContent=mfaEnabled?'Activo: necesitas contraseña y un código para iniciar sesión.':'Pendiente de activar: añade una segunda protección con tu autenticador.';
   panel.querySelector('#mfaAction').textContent=mfaEnabled?'Desactivar segundo factor':'Configurar segundo factor';panel.querySelector('#mfaCurrentCode').hidden=!mfaEnabled;
   panel.querySelector('#siteVisibilityState').textContent=data.sitePublic?'La web está visible al público.':'La web está oculta temporalmente. El panel continúa disponible.';

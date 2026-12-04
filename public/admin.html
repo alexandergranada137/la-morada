@@ -30,7 +30,7 @@
           Contraseña
           <input id="adminPassword" type="password" autocomplete="current-password" minlength="12" placeholder="Mínimo 12 caracteres" required>
         </label>
-        <label hidden>Código de autenticador o recuperación<input id="adminCode" autocomplete="one-time-code" maxlength="20" placeholder="Código del segundo factor"></label><button class="button brand-action" id="authSubmit" type="submit">Ingresar <span>→</span></button>
+        <label hidden>Código de autenticador o recuperación<input id="adminCode" autocomplete="one-time-code" maxlength="20" placeholder="Código del segundo factor"><small class="field-help">Usa un código nuevo de tu autenticador. Si acabas de cerrar todas las sesiones, espera a que el código cambie.</small></label><button class="button brand-action" id="authSubmit" type="submit">Ingresar <span>→</span></button>
       </form>
       <button id="retryAdminLoad" type="button" class="quiet-button" hidden>Reintentar conexión</button><p id="authMessage" class="form-message" role="status"></p>
     </section>
@@ -166,7 +166,7 @@
       </div>
     </div></section>
   </main>
-  <script src="vendor/fflate-0.8.3.js"></script><script src="catalog-xlsx.js"></script><script src="admin.js?v=catalogo-decimal2"></script><script src="admin-content.js?v=video1"></script><script src="admin-promotions.js?v=design1"></script><script src="admin-themes.js?v=3"></script><script src="admin-security.js?v=controls1"></script><script src="admin-tools.js?v=workspace1"></script><script src="admin-advisors.js?v=workspace1"></script><script src="admin-activity.js"></script>
+  <script src="vendor/fflate-0.8.3.js"></script><script src="catalog-xlsx.js"></script><script src="admin-response.js?v=1"></script><script src="admin.js?v=auth-recovery1"></script><script src="admin-content.js?v=video1"></script><script src="admin-promotions.js?v=design1"></script><script src="admin-themes.js?v=3"></script><script src="admin-security.js?v=auth-recovery1"></script><script src="admin-tools.js?v=workspace1"></script><script src="admin-advisors.js?v=workspace1"></script><script src="admin-activity.js"></script>
 <script src="admin-workspace.js?v=2"></script>
 </body>
 </html>

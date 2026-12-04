@@ -4,6 +4,7 @@ import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 import { publicCacheControl } from '../lib/cache-policy';
 import { CACHE_RELEASE } from '../lib/cache-release';
 import { applySecurityHeaders } from '../lib/security-headers';
+import { adminJsonResponse } from '../lib/admin-response';
 import { PUBLIC_PAGES, canonicalPath, robotsText, sitemapXml, pageMetadata } from '../lib/seo';
 import { lotCatalogHtml } from '../lib/catalog-index';
 import { siteIsPublic, requiresVisibilityCheck, validAdminSession, unavailablePage } from '../lib/site-visibility';
@@ -62,7 +63,8 @@ const worker = {
       };
     }
     const assetRequest=url.pathname==='/'||url.pathname.endsWith('.html')||!url.pathname.startsWith('/api/')&&!url.pathname.startsWith('/_');
-    let response=env.ASSETS&&assetRequest?await env.ASSETS.fetch(request):await runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    const dispatch=()=>env.ASSETS&&assetRequest?env.ASSETS.fetch(request):runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    let response=/^\/api\/admin\/?$/.test(url.pathname)?await adminJsonResponse(dispatch):await dispatch();
     response=new Response(response.body,response);
     applySecurityHeaders(response.headers);
     if(/^\/admin(?:\.html)?\/?$/.test(url.pathname))response.headers.set("X-Robots-Tag","noindex, nofollow");

@@ -319,7 +319,7 @@ async function handleGet(request: Request) {
       const visibility=await db().prepare("SELECT value FROM settings WHERE key='site_visibility'").first<{value:string}>();
       return json({ok:true,sitePublic:!visibility||JSON.parse(visibility.value).hidden!==true,mfaEnabled:Boolean(await mfaSetting()),sessionDays:90,sessions:active.results.map(row=>({created:row.created,lastSeen:row.last_seen,expires:row.expires,agent:row.agent,current:row.token===current})),events:(await db().prepare('SELECT event,actor,created FROM security_events ORDER BY created DESC LIMIT 50').all()).results});
     }
-    return json({ ok: true, authenticated, passwordSet, mfaEnabled:authenticated?Boolean(await mfaSetting()):undefined, catalog: authenticated ? await catalog(true) : [] });
+    return json({ ok: true, authenticated, passwordSet, mfaEnabled:Boolean(await mfaSetting()), catalog: authenticated ? await catalog(true) : [] });
   }
   return fail("Ruta no encontrada", 404);
 }

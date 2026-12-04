@@ -87,5 +87,17 @@ assert.equal((await send({action:'site-visibility',public:true,code:await securi
 response=await send({action:'revoke-all',code:await security.totpCode(controlsSecret,counter-1)},controlsSession);
 assert.equal(response.status,200);assert.match(response.headers.get('set-cookie'),/morada_admin=;/);assert.equal(sessionCount(),0);
 assert.equal((await send({action:'ping'},controlsSession)).status,401,'The current device is revoked too');
+const anonymousState=await get('admin',false);
+assert.equal(anonymousState.authenticated,false);
+assert.equal(anonymousState.passwordSet,true);
+assert.equal(anonymousState.mfaEnabled,true,'The recovery login form must request MFA before the first submission');
+const realNow=Date.now;
+Date.now=()=>(counter+2)*30000;
+try{
+  response=await send({action:'login',password:'another-isolated-test-password',code:await security.totpCode(controlsSecret,counter+2)});
+  assert.equal(response.status,200,'A new TOTP can create a fresh session after all devices are revoked');
+  assert.ok(sessionFrom(response));
+  assert.equal(sessionCount(),1);
+}finally{Date.now=realNow;}
 console.log('PASS: hashed sessions, persistent expiry, cookie security, RFC TOTP, replay prevention, recovery, password rotation, rate limiting, MFA-gated visibility and all-device revocation.');
 sqlite.close();

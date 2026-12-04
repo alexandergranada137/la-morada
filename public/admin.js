@@ -1,4 +1,4 @@
-const state = { lots: [], dirty: new Map(), setup: false, page: 1 };
+const state = { lots: [], dirty: new Map(), setup: false, mfa: false, page: 1 };
 const $ = s => document.querySelector(s);
 const money = n => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN', maximumFractionDigits: 2 }).format(n || 0);
 
@@ -15,27 +15,25 @@ async function api(body) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   });
-  const data = await r.json();
-  if (!r.ok) {const error=new Error(data.message || 'No se pudo completar la operación.');error.mfaRequired=data.mfaRequired;throw error;}
-  return data;
+  return window.MoradaAdminResponse(r);
 }
 
 async function load() {
   if($('#dashboard').hidden)$('#adminLoading').hidden=false;
   $('#retryAdminLoad').hidden=true;
   try {
-    const r = await fetch('/api/admin');
-    const data = await r.json();
-    if(!r.ok)throw new Error(data.message||'No se pudo cargar el panel.');
+    const r = await fetch('/api/admin',{cache:'no-store'});
+    const data = await window.MoradaAdminResponse(r);
     $('#authSubmit').disabled=false;
     state.setup = data.passwordSet;
+    state.mfa = data.mfaEnabled===true;
     if (!data.authenticated) {
       $('#dashboard').hidden = true;
       $('#authPanel').hidden = false;
       $('#authHelp').textContent = state.setup
         ? 'Ingresa tu contraseña de administrador para continuar.'
         : 'Crea una contraseña segura de al menos 12 caracteres para activar este panel.';
-      $('#setupToken').closest('label').hidden=state.setup;$('#adminCode').closest('label').hidden=true;
+      $('#setupToken').closest('label').hidden=state.setup;$('#adminCode').closest('label').hidden=!state.mfa;$('#adminCode').required=state.mfa;
       $('#authSubmit').innerHTML = state.setup ? 'Ingresar <span>→</span>' : 'Crear acceso <span>→</span>';
       return;
     }
@@ -305,6 +303,8 @@ function initBulkActions() {
 // Event Bindings
 $('#authForm')?.addEventListener('submit', async e => {
   e.preventDefault();
+  if($('#authSubmit').disabled)return;
+  $('#authSubmit').disabled=true;
   message('#authMessage', 'Validando credenciales...');
   try {
     await api({
@@ -316,8 +316,8 @@ $('#authForm')?.addEventListener('submit', async e => {
     message('#authMessage', '');
     await load();
   } catch (err) {
-    message('#authMessage', err.message, 'error');if(err.mfaRequired){$('#adminCode').closest('label').hidden=false;$('#adminCode').focus();}
-  }
+    message('#authMessage', err.message, 'error');if(err.mfaRequired){state.mfa=true;$('#adminCode').closest('label').hidden=false;$('#adminCode').required=true;$('#adminCode').focus();}
+  }finally{$('#authSubmit').disabled=false;}
 });
 
 ['#lotSearch', '#blockFilter', '#statusFilter'].forEach(s => {
@@ -473,6 +473,6 @@ window.addEventListener('beforeunload',event=>{if(state.dirty.size||csvPending.s
 
 $('#previousPage').onclick=()=>{state.page=Math.max(1,state.page-1);render();};$('#nextPage').onclick=()=>{state.page++;render();};
 
-window.addEventListener('morada:session-expired',()=>{state.lots=[];state.dirty.clear();csvPending.clear();csvIds=[];$('#lotRows')?.replaceChildren();$('#dashboard').hidden=true;$('#authPanel').hidden=false;$('#authForm').reset();message('#authMessage','Tu sesión se cerró. Ingresa nuevamente para continuar.');});
+window.addEventListener('morada:session-expired',()=>{state.lots=[];state.dirty.clear();csvPending.clear();csvIds=[];$('#lotRows')?.replaceChildren();$('#dashboard').hidden=true;$('#authPanel').hidden=false;$('#authForm').reset();message('#authMessage','Tu sesión se cerró. Ingresa nuevamente para continuar.');$('#authSubmit').disabled=true;load();});
 
 $('#retryAdminLoad').onclick=()=>load();window.addEventListener('morada:retry',()=>{if(!state.dirty.size)load();});
