@@ -1,5 +1,5 @@
 /* Public, versioned resources only. Prices, leads, authentication and admin never enter Cache Storage. */
-const RELEASE='fa17e9f7738628c5';
+const RELEASE='0d8de9fa900b9b14';
 const CACHE='morada-public-'+RELEASE;
 // /plano contains current server-rendered prices and must always reach the network.
 const PAGE_PATHS=new Set(['/','/recorrido','/cotizacion','/contacto','/comunidad','/privacidad','/cookies','/aviso-legal','/condiciones','/comprar-terreno-en-cuotas']);

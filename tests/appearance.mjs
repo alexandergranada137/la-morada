@@ -24,6 +24,6 @@ assert.equal(page(light.storage.get('morada-color-mode'),false).root.dataset.col
 light.events.storage({key:'morada-color-mode',newValue:'light'});assert.equal(light.root.dataset.colorMode,'light');
 assert.equal(page(null,true).root.dataset.colorMode,'dark');assert.equal(page('light',true).root.dataset.colorMode,'light');
 const restricted=page(null,false,true);restricted.toggles[0].events.click();assert.equal(restricted.root.dataset.colorMode,'dark');
-for(const name of fs.readdirSync('public').filter(n=>n.endsWith('.html'))){const html=fs.readFileSync('public/'+name,'utf8');assert(!/christmas|navidad|navideñ/i.test(html),name);assert(html.includes('appearance.js?v=2'),name);assert(html.includes('appearance.css?v=3'),name);}
+for(const name of fs.readdirSync('public').filter(n=>n.endsWith('.html'))){const html=fs.readFileSync('public/'+name,'utf8');assert(!/christmas|navidad|navideñ/i.test(html),name);assert(html.includes('appearance.js?v=2'),name);assert(html.includes('appearance.css?v=5'),name);}
 const scene=fs.readFileSync('public/tour3d.js','utf8');assert(!/christmasPlan|snowAnimating|createChristmasPlan/.test(scene));
 console.log('PASS: persistent light/dark choice, system fallback, synchronized controls, storage restrictions and seasonal removal.');
