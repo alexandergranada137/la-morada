@@ -32,7 +32,7 @@
       if (mobile.matches) scene.after(filters);
       else filterPosition.after(filters);
     }
-    if (homeMain) {
+    if (homeMain && !document.body.classList.contains('reference-home')) {
       const sections = mobile.matches ? mobileSections : homeSections;
       for (const section of sections) homeMain.append(section);
     }

@@ -3,7 +3,7 @@
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   let summaryMotion,summarySignature='';
   const home=document.querySelector('.home-page main');
-  if(home){
+  if(home&&!document.body.classList.contains('reference-home')){
     const intro=document.createElement('section');intro.className='phone-home-intro';intro.setAttribute('aria-label','Bienvenido a La Morada');
     intro.innerHTML='<figure><img src="assets/club-alegra-actualizado.webp" width="960" height="720" alt="Piscina y terraza proyectadas del Club Alegra" fetchpriority="high"><figcaption>Club Alegra · Imagen referencial</figcaption></figure><div class="phone-home-copy"><p class="phone-home-eyebrow">La Morada · Viviendas club</p><h1 class="phone-home-title">Tu próxima morada,<br>junto al valle.</h1><p class="phone-home-subtitle">Terrenos en Uchumayo, Arequipa.</p><p class="phone-home-invitation">Elige tu lote y empieza a imaginar tu futuro.</p><a class="phone-home-primary" href="/recorrido">Explorar los lotes</a><a class="phone-home-visit" href="/contacto">Coordinar una visita</a></div>';
     home.prepend(intro);

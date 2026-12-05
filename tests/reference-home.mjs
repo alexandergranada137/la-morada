@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const source = fs.readFileSync('public/reference-home.js', 'utf8');
+function page(reduced = false) {
+  const classes = new Set(), events = {}, attrs = {}, observers = [];
+  const ribbon = { classList: { toggle(key, value) { value ? classes.add(key) : classes.delete(key); } } };
+  const toggle = { setAttribute(key, value) { attrs[key] = value; }, addEventListener(key, handler) { events[key] = handler; } };
+  const price = { textContent: 'Ver precios vigentes' };
+  const link = { href: '/recorrido', getAttribute() { return this.href; } };
+  const targetLink = { setAttribute(key, value) { this[key] = value; } };
+  const target = { closest() { return targetLink; } };
+  const media = { matches: reduced, addEventListener(key, handler) { events.media = handler; } };
+  const elements = { '.reference-ribbon': ribbon, '.reference-motion-toggle': toggle, '#hero-price': price, '[data-reference-price]': target, '#hero-price-link': link };
+  const document = { body: { classList: { contains() { return true; } } }, documentElement: { dataset: {} }, querySelector: key => elements[key], querySelectorAll: () => [], addEventListener(key, handler) { events[key] = handler; } };
+  vm.runInNewContext(source, { document, matchMedia: () => media, window: {}, MutationObserver: class { constructor(callback) { observers.push(callback); } observe() {} } });
+  return { classes, events, attrs, target, targetLink, price, link, media, document, sync: observers[0] };
+}
+const normal = page();
+assert.equal(normal.target.textContent, 'Ver precios');
+assert.equal(normal.classes.has('is-paused'), false);
+normal.events.click();
+assert.equal(normal.classes.has('is-paused'), true);
+assert.equal(normal.attrs['aria-pressed'], 'true');
+normal.events.click();
+assert.equal(normal.classes.has('is-paused'), false);
+normal.price.textContent = 'USD 26,600';
+normal.link.href = '/cotizacion?manzana=C&lote=2&moneda=USD';
+normal.sync();
+assert.equal(normal.target.textContent, normal.price.textContent);
+assert.equal(normal.targetLink.href, normal.link.href);
+normal.document.hidden = true;
+normal.events.visibilitychange();
+assert.equal(normal.classes.has('is-background'), true);
+const gentle = page(true);
+assert.equal(gentle.classes.has('is-paused'), true);
+gentle.media.matches = false;
+gentle.events.media();
+assert.equal(gentle.classes.has('is-paused'), false);
+console.log('PASS: motion pause/resume, reduced-motion default, background pause and catalog-linked prices.');
