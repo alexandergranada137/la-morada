@@ -15,18 +15,20 @@
   setPaused(paused);
 
   // One-shot reveals never hide content, block scrolling or delay navigation.
-  const nodes = document.querySelectorAll('[data-reference-reveal],.reference-plan-preview');
+  const nodes = document.querySelectorAll('[data-reference-reveal],.reference-plan-preview,.gallery-stage,.amenity-media,.reference-landscape,.home-community-entries>a>img,.section-heading h2');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
         if (reduced.matches || document.documentElement.dataset.input === 'keyboard') continue;
+        const image = entry.target.matches('.gallery-stage,.amenity-media,.reference-landscape,.reference-plan-preview,img');
+        const lateral = entry.target.matches('.amenity-media,.reference-landscape');
         const lines = entry.target.id === 'manifesto-title' ? [...entry.target.children] : [entry.target];
         lines.forEach((line, index) => line.animate([
-          { opacity: .15, transform: 'translateY(24px)' },
-          { opacity: 1, transform: 'translateY(0)' }
-        ], { duration: 650, delay: index * 70, easing: 'cubic-bezier(0.23,1,0.32,1)' }));
+          { opacity: image ? .35 : .15, transform: lateral ? 'translateX(36px)' : 'translateY(32px)', ...(image ? { clipPath: 'inset(8% 0 0 0)' } : {}) },
+          { opacity: 1, transform: 'translate(0,0)', ...(image ? { clipPath: 'inset(0% 0 0 0)' } : {}) }
+        ], { duration: image ? 850 : 650, delay: index * 70, easing: 'cubic-bezier(0.23,1,0.32,1)' }));
       }
     }, { threshold: .15 });
     nodes.forEach(node => observer.observe(node));

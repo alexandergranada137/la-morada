@@ -71,3 +71,13 @@ Superficies de fidelidad: tipografía local y jerarquía comprobadas; espaciado 
 Verificación local bloqueada por la política del navegador para 127.0.0.1; revisión visual realizada en la dirección pública ya autorizada después de desplegar. Compilación y pruebas de apariencia, SEO, caché y controles de movimiento aprobadas. Sin dependencias nuevas, servicios de pago ni cambios en clientes/autenticación/analítica. Diferencias intencionales: selección de lote en lugar de un formulario duplicado de datos personales, imágenes existentes del proyecto y cotizador completo conservado en su ruta.
 
 final result: passed
+
+## Más protagonismo de imágenes y movimiento al deslizar
+
+Portada ampliada a una proporción visual 0,8/1,2: video de 640 px frente a texto de 427 px en la vista revisada. En celular aparece primero el video y después el título. Selector trasladado junto al plano, conservando un único heroBlockSelect; selección de manzana E comprobada con recorrido.html?manzana=E. Galería adelantada a continuación de la portada, con imágenes/video de hasta el 70 % de la altura visible en PC y 54 % en móvil. Nueva imagen real del valle junto al manifiesto. Club, parque y alameda con fotografías más altas. Novedades y propietarios con imagen grande y ajuste contain para preservar íntegros los retratos y carteles; versión image-led-home.css?v=2 verificada en navegador, ambas imágenes cargadas y sin recorte.
+
+Nuevos revelados con máscara, opacidad y desplazamiento lateral/vertical al entrar en pantalla, una vez por elemento. Parallax fotográfico nativo con animation-timeline:view(), verificado por estilo calculado reference-photo-drift/view(). Sin interceptar el scroll ni añadir bucles JS por fotograma. El movimiento se desactiva con prefers-reduced-motion y los revelados no se ejecutan al navegar con teclado. Si el navegador no soporta timelines, conserva imágenes y revelados habituales. Se mantienen pausa de banda, precios en vivo y controles estables. No se aplica parallax a los controles del reproductor de video.
+
+Revisión visual PC claro/oscuro y móvil de 390 y 320 px. Documento 375/305 px respectivamente, sin desbordamiento horizontal. Galería El valle operativa; detalle Club Alegra expandido y foto cargada correctamente. Consola sin errores en las vistas comprobadas. Pruebas de movimiento ampliadas para revelar imágenes y omitirlo con movimiento reducido/teclado; apariencia, SEO, caché, análisis CSS y compilación aprobados. Sin librerías, imágenes generadas ni servicios de pago nuevos.
+
+final result: passed
