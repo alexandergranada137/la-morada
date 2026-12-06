@@ -45,7 +45,7 @@ const reveal = page(false, true);
 reveal.events.intersection([{ isIntersecting: true, target: reveal.picture }]);
 assert.equal(reveal.animations.length, 1);
 assert.equal(reveal.animations[0].frames[1].opacity, 1);
-assert.equal(reveal.animations[0].options.duration, 850);
+assert.equal(reveal.animations[0].options.duration, 1500);
 for (const protectedPage of [page(true, true), page(false, true, true)]) {
   protectedPage.events.intersection([{ isIntersecting: true, target: protectedPage.picture }]);
   assert.equal(protectedPage.animations.length, 0);

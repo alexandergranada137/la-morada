@@ -8,7 +8,7 @@ body.site-themed.home-page.reference-home main{width:100%;max-width:none;margin:
 body.site-themed.home-page.reference-home .hero{isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);align-items:center;gap:clamp(30px,6vw,100px);position:relative;margin:0;border-radius:0;min-height:760px;padding:70px var(--reference-gutter) 110px!important;background:var(--reference-violet)!important;overflow:hidden;max-width:none;width:100%}
 body.site-themed.home-page.reference-home .hero:before{inset:0;z-index:-1;width:100%;background:radial-gradient(ellipse at 80% 5%,#7023ad66,transparent 65%)!important;pointer-events:none}
 body.site-themed.home-page.reference-home .hero:after{content:"";position:absolute;z-index:5;bottom:-1px;left:-5%;width:110%;height:42px;background:var(--color-bg);border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
-body.site-themed.home-page.reference-home .hero-copy{grid-area:1/1;width:100%;max-width:700px;margin:0;padding:0!important;align-self:center;animation:reference-enter 850ms var(--reference-ease) both}
+body.site-themed.home-page.reference-home .hero-copy{grid-area:1/1;width:100%;max-width:700px;margin:0;padding:0!important;align-self:center;animation:reference-enter 1400ms var(--reference-ease) both}
 body.site-themed.home-page.reference-home .hero h1{margin:0 0 22px}
 body.site-themed.home-page.reference-home .project-hero-label{color:#e1d1f8!important;font-size:13px;margin:0 0 25px;letter-spacing:.02em}
 body.site-themed.home-page.reference-home .hero .project-headline{font:800 clamp(48px,6.2vw,91px)/1.02 'Nunito Morada','Segoe UI',sans-serif!important;letter-spacing:-.055em!important;color:var(--reference-white)!important;max-width:11ch}
@@ -22,7 +22,7 @@ body.site-themed.home-page.reference-home .hero-buying strong{font-size:21px;col
 body.site-themed.home-page.reference-home .hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:0}
 body.site-themed.home-page.reference-home .hero-actions .home-primary{background:#f7f2fc!important;color:#32105c!important;min-height:50px;padding:14px 24px;border-radius:999px;font-size:15px}
 body.site-themed.home-page.reference-home .hero-actions .hero-visit{color:#fff!important;min-height:44px;padding:10px 0;font-size:14px}
-body.site-themed.home-page.reference-home .reference-hero-side{grid-area:1/2;display:flex;flex-direction:column;width:100%;max-width:470px;justify-self:end;align-self:center;animation:reference-enter 850ms 70ms var(--reference-ease) both}
+body.site-themed.home-page.reference-home .reference-hero-side{grid-area:1/2;display:flex;flex-direction:column;width:100%;max-width:470px;justify-self:end;align-self:center;animation:reference-enter 1400ms 130ms var(--reference-ease) both}
 body.site-themed.home-page.reference-home .hero-image{position:relative;inset:auto;width:100%;height:255px;overflow:hidden;opacity:1;transform:none;border-radius:140px 140px 0 0;z-index:0;background:#392756}
 body.site-themed.home-page.reference-home .hero-image :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;opacity:1;filter:none;mix-blend-mode:normal}
 body.site-themed.home-page.reference-home .reference-quote-card{position:relative;z-index:2;padding:25px 28px 28px;border-radius:0 0 22px 22px;background:var(--color-surface);color:var(--color-ink)}
@@ -63,7 +63,7 @@ body.site-themed.home-page.reference-home .reference-light-button{background:#fa
 body.site-themed.home-page.reference-home .reference-finance-actions>a:not(.button){font-size:14px;min-height:44px;display:inline-flex;align-items:center;color:#fff!important}
 body.site-themed.home-page.reference-home .reference-finance-note{font-size:12px;color:#e1d1f8!important;margin:25px 0 0;max-width:60ch}
 body.site-themed.home-page.reference-home .reference-ribbon{position:relative;overflow:hidden;padding:28px 0 45px;background:var(--color-bg)}
-.reference-ribbon-track{display:flex;width:max-content;animation:reference-marquee 38s linear infinite}
+.reference-ribbon-track{display:flex;width:max-content;animation:reference-marquee 65s linear infinite}
 .reference-ribbon-track>div{display:flex;flex:0 0 auto;align-items:center;gap:40px;padding-right:40px}
 .reference-ribbon-track span{font:800 clamp(48px,7.4vw,100px)/1.15 'Nunito Morada','Segoe UI',sans-serif;letter-spacing:-.05em;white-space:nowrap;color:var(--color-ink)}
 .reference-ribbon-track img{width:70px;height:60px;object-fit:contain}
@@ -95,7 +95,7 @@ body.site-themed.home-page.reference-home .home-amenities{padding-top:35px}
 body.site-themed.home-page.reference-home .amenity-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;overflow:visible}
 body.site-themed.home-page.reference-home .amenity-card{margin:0;padding:0;background:transparent!important;border:0!important;border-radius:0;box-shadow:none;min-width:0;overflow:visible}
 body.site-themed.home-page.reference-home .amenity-media{display:block;height:320px;aspect-ratio:auto;border-radius:20px;overflow:hidden;position:relative}
-body.site-themed.home-page.reference-home .amenity-media img{width:100%;height:100%;object-fit:cover;transition:transform 650ms var(--reference-ease)}
+body.site-themed.home-page.reference-home .amenity-media img{width:100%;height:100%;object-fit:cover;transition:transform 1000ms var(--reference-ease)}
 body.site-themed.home-page.reference-home .amenity-summary{display:block;position:relative;padding:20px 30px 0 0;background:transparent!important}
 body.site-themed.home-page.reference-home .amenity-card-title{display:block;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.035em;color:var(--color-ink)!important}
 body.site-themed.home-page.reference-home .amenity-card-copy{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:var(--color-muted)!important}
@@ -235,8 +235,8 @@ body.site-themed.home-page.reference-home main{display:block!important}
 body.site-themed.home-page.reference-home .hero-image{min-height:0!important}
 body.site-themed.home-page.reference-home .finder-inputs select{font-size:16px}
 .reference-title-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-.reference-title-line>span{display:block;animation:reference-line 850ms var(--reference-ease) both}
-.reference-title-line:nth-child(2)>span{animation-delay:70ms}.reference-title-line:nth-child(3)>span{animation-delay:140ms}
+.reference-title-line>span{display:block;animation:reference-line 1400ms var(--reference-ease) both}
+.reference-title-line:nth-child(2)>span{animation-delay:130ms}.reference-title-line:nth-child(3)>span{animation-delay:260ms}
 @keyframes reference-line{from{opacity:.1;transform:translateY(105%)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){body.site-themed.home-page.reference-home .reference-manifesto h2{font-size:clamp(66px,19vw,104px)!important;line-height:.98!important}body.site-themed.home-page.reference-home :is(.section-heading h2,.home-finder-section h2,.home-community h2,.project-details-copy h2){font-size:34px!important;line-height:1.1!important}}
 @media(prefers-reduced-motion:reduce){.reference-title-line>span{animation:none}}

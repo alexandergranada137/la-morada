@@ -21,7 +21,7 @@ function selectView(tab){
  // Keep the caption and layout stable while the new view comes into focus.
  const media=panel.querySelector("img, video");
  if(!reducedMotion.matches && media){
-  galleryAnimation=media.animate([{opacity:.65},{opacity:1}],{duration:220,easing:"ease-out"});
+  galleryAnimation=media.animate([{opacity:.65},{opacity:1}],{duration:450,easing:"cubic-bezier(.23,1,.32,1)"});
  }
 }
 for(const [index,tab] of tabs.entries()){

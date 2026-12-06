@@ -28,7 +28,7 @@
         lines.forEach((line, index) => line.animate([
           { opacity: image ? .35 : .15, transform: lateral ? 'translateX(36px)' : 'translateY(32px)', ...(image ? { clipPath: 'inset(8% 0 0 0)' } : {}) },
           { opacity: 1, transform: 'translate(0,0)', ...(image ? { clipPath: 'inset(0% 0 0 0)' } : {}) }
-        ], { duration: image ? 850 : 650, delay: index * 70, easing: 'cubic-bezier(0.23,1,0.32,1)' }));
+        ], { duration: image ? 1500 : 1100, delay: index * 130, easing: 'cubic-bezier(0.23,1,0.32,1)' }));
       }
     }, { threshold: .15 });
     nodes.forEach(node => observer.observe(node));
